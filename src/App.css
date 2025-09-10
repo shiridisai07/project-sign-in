@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In & Sign Up</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        /* Body and container styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 2rem 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        /* Form and input styling - Common */
+        .form {
+            display: none; /* Forms are hidden by default */
+            flex-direction: column;
+        }
+        
+        .form.active {
+            display: flex;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input {
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1a73e8;
+            box-shadow: 0 0 5px rgba(26, 115, 232, 0.5);
+        }
+
+        /* Sign In Form Specific Styling */
+        .signInForm h1 {
+            color: #1a73e8;
+        }
+
+        .signInForm button {
+            background-color: #1a73e8;
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .signInForm button:hover {
+            background-color: #155ab6;
+        }
+
+        .signInForm .toggle-link {
+            color: #1a73e8;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Sign Up Form Specific Styling */
+        .signUpForm h1 {
+            color: #4CAF50;
+        }
+        
+        .signUpForm button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .signUpForm button:hover {
+            background-color: #45a049;
+        }
+
+        .signUpForm .toggle-link {
+            color: #4CAF50;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Toggle link styling - Common */
+        .toggle-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form id="signInForm" class="form active signInForm">
+            <h1>Sign In</h1>
+            <div class="input-group">
+                <label for="signInEmail">Email</label>
+                <input type="email" id="signInEmail" placeholder="Enter your email" required />
+            </div>
+            <div class="input-group">
+                <label for="signInPassword">Password</label>
+                <input type="password" id="signInPassword" placeholder="Enter your password" required />
+            </div>
+            <button type="submit">Sign In</button>
+            <p class="toggle-text">
+                Don't have an account? <span class="toggle-link" onclick="toggleForms()">Sign Up</span>
+            </p>
+        </form>
+
+        <form id="signUpForm" class="form signUpForm">
+            <h1>Create Account</h1>
+            <div class="input-group">
+                <label for="signUpName">Full Name</label>
+                <input type="text" id="signUpName" placeholder="Enter your full name" required />
+            </div>
+            <div class="input-group">
+                <label for="signUpEmail">Email</label>
+                <input type="email" id="signUpEmail" placeholder="Enter your email" required />
+            </div>
+            <div class="input-group">
+                <label for="signUpPassword">Password</label>
+                <input type="password" id="signUpPassword" placeholder="Create a password" required />
+            </div>
+            <button type="submit">Sign Up</button>
+            <p class="toggle-text">
+                Already have an account? <span class="toggle-link" onclick="toggleForms()">Sign In</span>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        function toggleForms() {
+            const signInForm = document.getElementById('signInForm');
+            const signUpForm = document.getElementById('signUpForm');
+
+            signInForm.classList.toggle('active');
+            signUpForm.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
